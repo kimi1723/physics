@@ -1,0 +1,228 @@
+:root {
+	/* Kolory */
+	--c-primary: #4c5fb2;
+	--c-primary-hover: #5a67d8;
+	--c-secondary: #2a3e53;
+	--c-bg-main: #f8f9fa;
+	--c-bg-summary: #e8f5e8;
+	--c-text-light: #fff;
+	--c-text-muted: #ffffffcc;
+	--c-text-error: #d43524;
+	--c-text-success: #27ae60;
+	--c-border: #ddd;
+	--c-error-bg: #ffeaea;
+
+	/* Wielkość czcionki */
+	--fs-md: 1.1rem;
+	--fs-lg: 1.2rem;
+	--fs-xl: 1.5rem;
+	--fs-2xl: 2.5rem;
+
+	/* Promień obramowania */
+	--rounded-sm: 4px;
+	--rounded: 8px;
+	--rounded-md: 16px;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1em;
+	min-height: 100dvh;
+	font-family: 'system-ui', 'sans-serif';
+	background: linear-gradient(90deg, var(--c-primary) 0%, #59357e 100%);
+}
+
+.container {
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--rounded-md);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Stylowanie nagłówka */
+.header {
+	color: var(--c-text-light);
+	padding: 1.5em;
+	text-align: center;
+	border-top-left-radius: var(--rounded-md);
+	border-top-right-radius: var(--rounded-md);
+	background-color: var(--c-secondary);
+}
+
+/* Główny tytuł aplikacji */
+.header__title {
+	font-size: var(--fs-2xl);
+}
+
+/* Podtytuł z opisem funkcjonalności */
+.header__subtitle {
+	font-size: var(--fs-lg);
+	color: var(--c-text-muted);
+}
+
+/* Główna sekcja zawartości */
+.main {
+	background-color: var(--c-bg-main);
+}
+
+/* Kontener formularza wprowadzania danych */
+.input-form {
+	text-align: center;
+	padding: 1.5em;
+}
+
+/* Etykieta pola wprowadzania */
+.input-form__label {
+	display: block;
+	font-weight: bold;
+	font-size: var(--fs-md);
+}
+
+/* Pole input do wprowadzania wysokości */
+.input-form__input {
+	margin: 0.75em 0.25em 0 0;
+	padding: 0.75em;
+	width: clamp(7rem, 33%, 22rem);
+	font-size: var(--fs-md);
+	border: 1px solid var(--c-border);
+	border-radius: var(--rounded);
+}
+
+/* Efekt focus dla pola input */
+.input-form__input:focus {
+	outline: none;
+	border-color: var(--c-primary);
+}
+
+/* Przycisk uruchamiający symulację */
+.input-form__button {
+	padding: 0.75em 1.5em;
+	font-size: var(--fs-md);
+	color: var(--c-text-light);
+	background-color: var(--c-primary);
+	border: none;
+	border-radius: var(--rounded);
+	cursor: pointer;
+	transition:
+		background-color 0.3s,
+		transform 0.2s;
+}
+
+/* Efekt hover dla przycisku */
+.input-form__button:hover {
+	background-color: var(--c-primary-hover);
+}
+
+/* Efekt active dla przycisku */
+.input-form__button:active {
+	transform: scale(0.95) translateY(2px);
+}
+
+/* Stylowanie komunikatu błędu */
+.input-form__error {
+	margin: 1em auto 0;
+	padding: 0.5em;
+	max-width: 22rem;
+	font-weight: bold;
+	text-align: center;
+	color: var(--c-text-error);
+	background-color: var(--c-error-bg);
+	border-radius: var(--rounded-sm);
+}
+
+/* Sekcja podsumowania wyników */
+.summary {
+	padding: 1em;
+	background-color: var(--c-bg-summary);
+}
+
+/* Tytuł sekcji podsumowania */
+.summary__title {
+	margin-bottom: 1em;
+	font-size: var(--fs-xl);
+	color: var(--c-text-success);
+}
+
+/* Grid dla elementów podsumowania */
+.summary__data {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 0.75em;
+}
+
+/* Pojedynczy element podsumowania */
+.summary__item {
+	padding: 0.5em;
+	text-align: center;
+	border-radius: var(--rounded);
+	background-color: var(--c-text-light);
+}
+
+.summary__item-title {
+	font-weight: bold;
+}
+
+/* Kontener tabeli z przewijaniem poziomym */
+.table-wrapper {
+	max-height: clamp(18rem, 33dvh, 54rem);
+	overflow: auto;
+}
+
+/* Tytuł sekcji tabeli */
+.table-wrapper__title {
+	margin: 1em;
+	color: var(--c-secondary);
+}
+
+/* Główna tabela z danymi */
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+/* Nagłówki kolumn tabeli */
+.data-table__header {
+	position: sticky;
+	top: 0;
+	padding: 1em;
+	text-align: center;
+	color: var(--c-text-light);
+	background-color: var(--c-secondary);
+	z-index: 1;
+}
+
+/* Komórki danych w tabeli */
+.data-table__cell {
+	padding: 0.75em;
+	text-align: center;
+	border-bottom: 1px solid var(--c-border);
+}
+
+/* Naprzemienne kolorowanie wierszy */
+.data-table__row:nth-child(even) .data-table__cell {
+	background-color: var(--c-bg-main);
+}
+
+/* Stylowanie stopki */
+.footer {
+	padding: 1.25em;
+	text-align: center;
+	font-style: italic;
+	color: var(--c-text-light);
+	border-bottom-left-radius: var(--rounded-md);
+	border-bottom-right-radius: var(--rounded-md);
+	background-color: var(--c-secondary);
+}
+
+/* Klasa pomocnicza do ukrywania elementów */
+.hidden {
+	display: none;
+}

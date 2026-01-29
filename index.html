@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Symulacja Spadku Swobodnego</title>
+		<!-- Podłączenie arkusza stylów CSS -->
+		<link rel="stylesheet" href="style.css" />
+		<!-- Podłączenie skryptu JavaScript -->
+		<script src="script.js" defer></script>
+	</head>
+	<body>
+		<!-- Główny kontener aplikacji -->
+		<div class="container">
+			<!-- Nagłówek z tytułem symulacji -->
+			<header class="header">
+				<h1 class="header__title">Symulacja Spadku Swobodnego</h1>
+				<p class="header__subtitle">Oblicz parametry ruchu ciała w spadku swobodnym</p>
+			</header>
+
+			<!-- Główna zawartość strony -->
+			<main class="main">
+				<!-- Formularz wprowadzania danych -->
+				<form id="input-form" class="input-form">
+					<!-- Pole do wprowadzenia wysokości początkowej -->
+					<label for="height" class="input-form__label"> Wysokość początkowa (m): </label>
+					<input id="height" class="input-form__input" type="number" min="0.1" step="0.1" value="10" />
+
+					<!-- Przycisk uruchamiający symulację -->
+					<button id="calculate-button" class="input-form__button">Symuluj spadek</button>
+
+					<!-- Komunikat błędu (ukryty domyślnie) -->
+					<p id="error-message" class="input-form__error hidden"></p>
+				</form>
+
+				<!-- Sekcja wyników (ukryta do momentu obliczenia) -->
+				<div id="results-section" class="hidden">
+					<!-- Podsumowanie kluczowych parametrów -->
+					<section class="summary">
+						<h2 class="summary__title">Podsumowanie</h2>
+						<dl id="summary-data" class="summary__data"></dl>
+					</section>
+
+					<h2 class="table-wrapper__title">Szczegółowe dane</h2>
+
+					<section>
+						<!-- Tabela ze szczegółowymi danymi symulacji -->
+						<div class="table-wrapper">
+							<table class="data-table">
+								<thead class="data-table__head">
+									<tr class="data-table__row">
+										<th class="data-table__header">Czas (s)</th>
+										<th class="data-table__header">Wysokość (m)</th>
+										<th class="data-table__header">Prędkość (m/s)</th>
+									</tr>
+								</thead>
+								<tbody class="data-table__body" id="table-body"></tbody>
+							</table>
+						</div>
+					</section>
+				</div>
+			</main>
+
+			<!-- Stopka z informacją o wzorach fizycznych -->
+			<footer class="footer">
+				<p>Wzory: h(t) = h₀ - ½gt², v(t) = gt, g = 9.81 m/s²</p>
+			</footer>
+		</div>
+	</body>
+</html>
